@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CodeNest — learn web development through clear lessons, hands-on practice and a browser code playground.">
+  <meta name="theme-color" content="#0b1017">
+  <title>CodeNest — Learn to build for the web</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="CodeNest home"><span class="brand-mark">C<span>•</span></span><span>codenest</span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#tutorials" data-route="tutorials">Tutorials</a>
+        <a href="#references" data-route="references">References</a>
+        <a href="#exercises" data-route="exercises">Exercises</a>
+        <a href="#playground" data-route="playground">Playground</a>
+      </nav>
+      <div class="top-actions">
+        <button class="icon-button mobile-menu" id="menuToggle" aria-label="Open menu">☰</button>
+        <button class="search-trigger" id="searchOpen"><span>⌕</span> Search lessons <kbd>⌘ K</kbd></button>
+        <a class="dashboard-link" href="#dashboard">My learning <span class="avatar">A</span></a>
+      </div>
+    </header>
+
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#tutorials">Tutorials</a><a href="#references">References</a><a href="#exercises">Exercises</a><a href="#playground">Playground</a><a href="#dashboard">My learning</a>
+    </div>
+
+    <main id="app" tabindex="-1">
+      <!-- App content is rendered here by app.js -->
+    </main>
+
+    <footer class="footer">
+      <div class="footer-brand"><span class="brand-mark">C<span>•</span></span><b>codenest</b><p>Make the web make sense.</p></div>
+      <div class="footer-links"><a href="#tutorials">Learn</a><a href="#references">Reference</a><a href="#playground">Playground</a><a href="#about">About</a></div>
+      <span class="footer-note">Independent learning project · Built for curious minds</span>
+    </footer>
+  </div>
+
+  <div class="search-overlay" id="searchOverlay" aria-hidden="true">
+    <div class="search-modal" role="dialog" aria-modal="true" aria-label="Search lessons">
+      <div class="search-input-wrap"><span>⌕</span><input id="globalSearch" type="search" placeholder="Search tutorials, topics, references…" autocomplete="off" role="combobox" aria-label="Search lessons and topics" aria-controls="searchResults" aria-expanded="true" aria-autocomplete="list"><kbd>ESC</kbd></div>
+      <div class="search-results" id="searchResults" role="listbox" aria-label="Search results"><p class="search-hint" role="presentation">Start typing to find a lesson or topic.</p></div>
+      <div class="search-bottom"><span>↑ ↓ to navigate</span><span>Enter to open</span></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="runner.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
